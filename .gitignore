@@ -3,3 +3,4 @@ credentials/
 *secret*
 *token*
 *credentials*
+__pycache__/

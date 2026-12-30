@@ -35,3 +35,18 @@ Spearman(persist, gini) = 0.973
 - With a budget, high retention gives the strongest lock-in of all (Gini ~0.35 for both couplings). Yesterday I read the budget as the thing that causes turnover. That was only true at retention 0.75. The budget is what keeps strong retention from saturating.
 
 Revised claim: a lasting record needs two things together, strong retention and a limit on how much can be active at once. Either one alone washes out.
+
+## Correction (Dec 30, 2026)
+
+The revised claim above does not hold up. I rechecked inhibition without a budget at retention 0.9 on seeds 1, 2, 3 and 42:
+
+| oxide clip | persistence | Gini |
+|---|---|---|
+| 2.5 (as in the sweep) | 0.173, 0.088, 0.110, 0.351 | 0.066, 0.052, 0.062, 0.066 |
+| removed | 0.923, 0.887, 0.897, 0.951 | 0.075, 0.059, 0.071, 0.076 |
+
+- The collapse at high retention came from the arbitrary clip at 2.5. At retention 0.9 a half-active cell would settle at 2.75, so most cells pile up against the clip. Without it the pattern stays put with no budget at all.
+- Persistence near 0.9 with Gini near 0.07 breaks the claim that lock-in explains inequality. The 0.973 rank correlation held only inside that one sweep.
+- The original sweep used a single seed, and seed 42 turned out to be the outlier of these four.
+
+This is a toy model. I'm closing the line here rather than adding more parameters to it.
