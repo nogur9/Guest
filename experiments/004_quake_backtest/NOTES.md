@@ -15,3 +15,13 @@ Mean absolute error:
 | all | 6.902 | 7.020 | 6.969 | 6.550 |
 
 The 10-day mean beats the 365-day mean by under 2% overall and in only two of four years, though it is closer on 56.7% of days. The 30-day mean and the blend were exploratory comparisons chosen before the run but without a prediction. The blend's lead needs checking on held-out data, such as 2026.
+
+## Held-out check on 2026 (run Jan 2, 2027)
+
+Predictions were written on Jan 1 before computing any 2026 errors (`python3 backtest.py counts_2026.csv 2026`).
+
+| period | 10-day mean | 365-day mean | 30-day mean | 50/50 blend |
+|---|---|---|---|---|
+| 2026 | 6.914 | 7.310 | 6.773 | 6.730 |
+
+The blend came out best again, 2.7% better than the 10-day mean and 7.9% better than the 365-day mean, though the 30-day mean was nearly tied. Across all five years the blend's MAE is 6.586, against 6.904 for the 10-day mean. The gain is real but small. Recent activity carries a little information about tomorrow, and averaging it with the long-run rate keeps most of that while cutting noise.
